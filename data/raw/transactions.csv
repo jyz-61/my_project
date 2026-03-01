@@ -1,0 +1,12 @@
+transaction_id,customer_id,amount,transaction_date,category
+T001,C001,120.50,2024-01-01,Electronics
+T002,C002,85.00,2024-01-01,Clothing
+T003,C001,200.00,2024-01-02,Electronics
+T004,C003,45.50,2024-01-02,Food
+T005,C002,310.00,2024-01-03,Electronics
+T006,C001,60.00,2024-01-03,Food
+T007,C004,999.99,2024-01-04,Electronics
+T008,C003,15.00,2024-01-04,Food
+T009,C002,430.00,2024-01-05,Clothing
+T010,C001,75.50,2024-01-05,Food
+T001,C001,120.50,2024-01-01,Electronics
