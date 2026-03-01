@@ -2,7 +2,6 @@ from pyspark.sql import SparkSession
 from delta import configure_spark_with_delta_pip
 from pyspark.sql.functions import col, current_timestamp, to_date, trim, upper
 
-
 builder = (
     SparkSession.builder.appName("LocalPipeline")
     .master("local[*]")
