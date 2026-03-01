@@ -45,7 +45,9 @@ jobs:
         run: bandit -r src/ -ll
 
       - name: Run all tests
-        run: pytest tests/ -v --tb=short
+        run: |
+          mkdir -p reports
+          pytest tests/ -v --tb=short --junitxml=reports/test_results.xml
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
