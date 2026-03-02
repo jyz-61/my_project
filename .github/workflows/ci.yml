@@ -29,6 +29,7 @@ jobs:
         run: |
           pip install pyspark==3.5.0 delta-spark==3.2.0
           pip install pytest black flake8 bandit
+          pip install numpy pandas scipy scikit-learn statsmodels mlflow
 
       - name: Set PySpark Python environment
         run: |
