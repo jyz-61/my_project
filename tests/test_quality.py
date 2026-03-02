@@ -1,3 +1,5 @@
+import numpy as np
+import pandas as pd
 import pytest
 from pyspark.sql import SparkSession
 from pyspark.sql.types import DoubleType, StringType, StructField, StructType
@@ -113,3 +115,34 @@ def test_anomaly_zscore_flags_outlier(spark):
     anomaly_count = df_scored.filter(col("is_anomaly")).count()
     assert anomaly_count == 1, f"Expected 1 anomaly, got {anomaly_count}"
     print("✅ test_anomaly_zscore_flags_outlier passed")
+
+
+def test_ks_detects_drift(spark):
+    """KS test must flag significantly different distributions as drift."""
+    from scipy.stats import ks_2samp
+
+    # Reference data — normal income distribution
+    reference = pd.Series(np.random.normal(50000, 10000, 500))
+
+    # Production data — shifted distribution (drift)
+    production = pd.Series(np.random.normal(90000, 10000, 500))
+
+    stat, p_value = ks_2samp(reference, production)
+
+    assert p_value < 0.05, f"Expected drift detected, got p={p_value:.4f}"
+    print(f"✅ test_ks_detects_drift passed — KS stat: {stat:.4f}, p: {p_value:.4f}")
+
+
+def test_ks_no_drift_same_distribution(spark):
+    """KS test must NOT flag same distribution as drift."""
+    from scipy.stats import ks_2samp
+
+    np.random.seed(42)
+    # Both from same distribution — no drift
+    reference = pd.Series(np.random.normal(50000, 10000, 500))
+    production = pd.Series(np.random.normal(50000, 10000, 500))
+
+    stat, p_value = ks_2samp(reference, production)
+
+    assert p_value > 0.05, f"Expected no drift, got p={p_value:.4f}"
+    print(f"✅ test_ks_no_drift_same_distribution passed — p: {p_value:.4f}")
