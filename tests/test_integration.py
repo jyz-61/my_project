@@ -1,9 +1,10 @@
-import pytest
 import os
 import shutil
-from pyspark.sql import SparkSession
-from delta import configure_spark_with_delta_pip
 
+import pytest
+from pyspark.sql import SparkSession
+
+from delta import configure_spark_with_delta_pip
 
 # ── SPARK SESSION ─────────────────────────────────────────────────────────────
 
@@ -65,7 +66,7 @@ def test_bronze_ingestion_row_count(spark):
 
 def test_silver_deduplicates_from_bronze(spark):
     """Silver must have fewer rows than Bronze due to deduplication."""
-    from src.pipeline import ingest_to_bronze, bronze_to_silver
+    from src.pipeline import bronze_to_silver, ingest_to_bronze
 
     ingest_to_bronze(TEST_CSV, BRONZE_PATH)
     bronze_to_silver(BRONZE_PATH, SILVER_PATH)
@@ -84,7 +85,7 @@ def test_silver_deduplicates_from_bronze(spark):
 
 def test_gold_has_correct_columns(spark):
     """Gold must contain total_revenue and transaction_count columns."""
-    from src.pipeline import ingest_to_bronze, bronze_to_silver, silver_to_gold
+    from src.pipeline import bronze_to_silver, ingest_to_bronze, silver_to_gold
 
     ingest_to_bronze(TEST_CSV, BRONZE_PATH)
     bronze_to_silver(BRONZE_PATH, SILVER_PATH)
@@ -101,7 +102,7 @@ def test_gold_has_correct_columns(spark):
 
 def test_full_pipeline_end_to_end(spark):
     """Full pipeline Bronze→Silver→Gold must complete without errors."""
-    from src.pipeline import ingest_to_bronze, bronze_to_silver, silver_to_gold
+    from src.pipeline import bronze_to_silver, ingest_to_bronze, silver_to_gold
 
     ingest_to_bronze(TEST_CSV, BRONZE_PATH)
     bronze_to_silver(BRONZE_PATH, SILVER_PATH)

@@ -1,7 +1,8 @@
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, avg, stddev
 from pyspark.sql.functions import abs as spark_abs
-from pyspark.sql.types import StructType, StructField, StringType, DoubleType, DateType
+from pyspark.sql.functions import avg, col, stddev
+from pyspark.sql.types import DateType, DoubleType, StringType, StructField, StructType
+
 from delta import configure_spark_with_delta_pip
 
 builder = (

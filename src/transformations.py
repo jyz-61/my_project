@@ -4,9 +4,9 @@
 # aggregations, broadcast joins, caching.
 
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, when, count, avg, stddev, broadcast
+from pyspark.sql.functions import avg, broadcast, col, count, lag, rank, stddev, when
 from pyspark.sql.window import Window
-from pyspark.sql.functions import rank, lag
+
 from delta import configure_spark_with_delta_pip
 
 builder = (

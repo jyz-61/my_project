@@ -1,7 +1,6 @@
 import pytest
 from pyspark.sql import SparkSession
-from pyspark.sql.types import StructType, StructField, StringType, DoubleType
-
+from pyspark.sql.types import DoubleType, StringType, StructField, StructType
 
 # ── SPARK SESSION ─────────────────────────────────────────────────────────────
 
@@ -85,8 +84,8 @@ def test_dq_clean_data_passes_all_checks(spark):
 
 def test_anomaly_zscore_flags_outlier(spark):
     """Z-score must flag extreme outliers correctly."""
-    from pyspark.sql.functions import col, avg, stddev
     from pyspark.sql.functions import abs as spark_abs
+    from pyspark.sql.functions import avg, col, stddev
 
     # 9 tightly clustered values + 1 massive outlier
     data = [

@@ -1,7 +1,6 @@
 import pytest
 from pyspark.sql import SparkSession
-from pyspark.sql.types import StructType, StructField, StringType, DoubleType, DateType
-
+from pyspark.sql.types import DoubleType, StringType, StructField, StructType
 
 # ── SPARK SESSION FOR TESTS ───────────────────────────────────────────────────
 
@@ -62,7 +61,7 @@ def test_silver_removes_negative_amounts(spark):
 
 def test_high_value_flag(spark):
     """filter_high_value must correctly flag amounts above threshold."""
-    from pyspark.sql.functions import when, col
+    from pyspark.sql.functions import col, when
 
     data = [("T001", "C1", 500.0), ("T002", "C2", 1500.0)]
     df = spark.createDataFrame(data, SCHEMA)
@@ -71,7 +70,7 @@ def test_high_value_flag(spark):
         "is_high_value", when(col("amount") > 1000, True).otherwise(False)
     )
 
-    high_value_count = df_result.filter(col("is_high_value") == True).count()
+    high_value_count = df_result.filter(col("is_high_value")).count()
     assert high_value_count == 1, "Expected 1 high value row"
     print("✅ test_high_value_flag passed")
 
