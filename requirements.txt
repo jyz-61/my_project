@@ -1,0 +1,16 @@
+pyspark==3.5.0
+delta-spark==3.2.0
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+great-expectations
+pytest
+pytest-cov
+black
+flake8
+isort
+bandit
+pre-commit
+mlflow
